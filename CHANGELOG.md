@@ -1,0 +1,13 @@
+# Changelog
+
+## 1.0.0 - 2026-12-23
+
+### Features
+
+- **LoRaWAN Card** (`custom:lorawan-card`), on top of Home Assistant's [LoRaWAN integration](https://www.home-assistant.io/integrations/lorawan/): one tile per device with its main reading, the signal of its last message and its network server, and one tile per gateway.
+- Silent devices: a LoRaWAN entity keeps its last value when its sensor stops sending, so the card watches the time of the last message (`silent_after_hours`, 24 by default).
+- **Map** tab: the network server, the gateways, and each device linked to every gateway that received its last message, coloured by signal; a folding « Needs attention » list.
+- Device popup: readings, battery, signal and SNR at each gateway, last message, join, downlink margin, connection, DevEUI, and a button to the device page.
+- **LoRaWAN Mini Card** (`custom:lorawan-mini-card`): the network's status, the active devices and the issues, with a detail button that unfolds the full card.
+- Animated banner, day and night; `illustration: false` for a classic header; `prefers-reduced-motion` honoured.
+- Visual editors for both cards; `exclude` and `gateway_names` in YAML; 22 languages, each loaded on demand.
