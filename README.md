@@ -55,7 +55,7 @@ They are built on top of Home Assistant's [LoRaWAN integration](https://www.home
 
 - Home Assistant 2026.11 or later
 - A network server connected through the [LoRaWAN integration](https://www.home-assistant.io/integrations/lorawan/), with at least one device
-- An administrator account to see the gateways and the signals: Home Assistant keeps them from other users, who get the readings, the batteries and the silent devices (see [How it works](#other-users))
+- An administrator account to see the gateways and the signals: Home Assistant keeps them from other users, who get the readings, the batteries and the unavailable devices (see [How it works](#other-users))
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
@@ -235,7 +235,7 @@ LoRa still decodes signals far below what other radios need: from −100 dBm a s
 
 ### Other users
 
-Home Assistant sends the network's data to administrators only. For other users, the cards show the devices of the device registry with their readings and batteries. The time of a last message is then that of the last change among the device's entities: it starts again when Home Assistant restarts, and a sensor whose readings do not move at all for `silent_after_hours` would read as silent.
+Home Assistant sends the network's data to administrators only. For other users, the cards show the devices of the device registry with their readings, their low batteries and those that are unavailable. **When a device was last heard is not known to them**: the cards then say neither « active » nor « silent », and the badge is grey unless something is wrong.
 
 ### Map
 

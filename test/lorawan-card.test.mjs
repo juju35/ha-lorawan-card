@@ -103,6 +103,23 @@ test("the other statuses: low battery, unsupported, external power, waiting, una
   assert.equal(infoOf(hass, "dev_garden").battery, 91);
 });
 
+test("without the snapshot, neither an old change nor a recent one tells when a device was heard", () => {
+  const hass = mockHass({ admin: false });
+  mc.store.snapshot = null;
+  for (const ago of [1, 30, 200]) {
+    const states = Object.fromEntries(Object.entries(hass.states).map(([id, st]) => [id, { ...st, last_updated: new Date(NOW - ago * 3600000).toISOString() }]));
+    const i = infoOf({ ...hass, states }, "dev_garden");
+    assert.deepEqual([i.status, i.level, i.lastUplink], ["ok", "na", null]);
+  }
+  const fine = mockHass({ admin: false, healthy: true });
+  for (const [id, st] of Object.entries(fine.states)) if (st.attributes?.device_class === "battery") fine.states[id] = { ...st, state: "90" };
+  for (const config of [{}, { default_tab: "map" }]) {
+    const html = render(card(mc.LorawanCard, config, fine));
+    assert.match(html, /bst s-na/);
+    assert.doesNotMatch(text(html), /[Hh]ealthy|active/);
+  }
+});
+
 test("signal levels: strong from −100 dBm, medium from −110 dBm", () => {
   assert.deepEqual([-100, -101, -110, -111, null].map((v) => mc.signalLevel(v)), ["strong", "medium", "medium", "weak", "none"]);
 });
@@ -110,7 +127,7 @@ test("signal levels: strong from −100 dBm, medium from −110 dBm", () => {
 test("summary and gateways, from each device's last message", async () => {
   const el = card(mc.LorawanCard, { gateway_names: NAMES }, await withData());
   el._collect();
-  assert.deepEqual({ ...el._summary }, { total: 8, active: 7, silent: 1, unavailable: 0, lowBattery: 1, waiting: 0, issues: 2 });
+  assert.deepEqual({ ...el._summary }, { total: 8, active: 7, silent: 1, unavailable: 0, lowBattery: 1, waiting: 0, issues: 2, unheard: 0 });
   assert.deepEqual([...el._gateways].map((g) => [g.name, g.devices, g.best, g.last, g.level]), [
     ["Hill", 5, -91, NOW - 6 * 60000, "ok"],
     ["House", 5, -78, NOW - 6 * 60000, "ok"],
@@ -193,9 +210,9 @@ test("another user than an administrator: no subscription, the devices from thei
   assert.equal((html.match(/data-node="/g) || []).length, 7);
   assert.doesNotMatch(txt, /dBm/);
   assert.doesNotMatch(html, /config\/lorawan/);
-  // Silence, from the last change of the entities.
-  assert.match(txt, /6 \/ 7 active 1 silent 1 low battery/);
-  assert.match(txt, /Meadow gate Silent · 2 d/);
+  // Nothing tells when a device was heard: neither silent nor active.
+  assert.match(txt, /7 devices 1 low battery/);
+  assert.doesNotMatch(txt, /[Ss]ilent|active|[Hh]ealthy/);
   assert.match(text(render(card(mc.LorawanCard, { default_tab: "map" }, hass))), /administrators only/);
 });
 

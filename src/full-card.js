@@ -274,7 +274,7 @@ export class LorawanCard extends HTMLElement {
     const st = i.main ? this._hass.states[i.main] : null;
     const parts = [i.status === "unsupported" ? this._t("unsupported") : this._fmtState(st), i.rssi !== null ? this._dbm(i.rssi) : ""].filter(Boolean);
     if (parts.length) return parts.join(" · ");
-    return i.lastUplink !== null ? this._ago(i.lastUplink) : this._t("active_state");
+    return i.lastUplink !== null ? this._ago(i.lastUplink) : i.node ? this._t("active_state") : "";
   }
 
   _issueText(i, long = false) {
@@ -308,14 +308,14 @@ export class LorawanCard extends HTMLElement {
   // The network's status, the colour of the badge: a silent or unavailable device first, then a low battery.
   _level() {
     const s = this._summary;
-    return !s.total ? "na" : s.silent || s.unavailable ? "alert" : s.lowBattery ? "warn" : "ok";
+    return !s.total ? "na" : s.silent || s.unavailable ? "alert" : s.lowBattery ? "warn" : s.unheard ? "na" : "ok";
   }
 
   // The status pill: the network's state in the badge's colour (a dot and its label) — no device, how many
   // issues (a silent or unavailable device, a low battery), else healthy.
   _pill() {
     const s = this._summary;
-    const text = !s.total ? this._t("no_devices_short") : s.issues ? this._p("issues", s.issues) : this._t("healthy");
+    const text = !s.total ? this._t("no_devices_short") : s.issues ? this._p("issues", s.issues) : s.unheard ? this._p("devices", s.total) : this._t("healthy");
     return `<span class="chip bst s-${this._level()}" role="img" title="${esc(text)}" aria-label="${esc(text)}"><span class="dot"></span><span class="txt">${esc(text)}</span></span>`;
   }
 
@@ -383,7 +383,7 @@ export class LorawanCard extends HTMLElement {
 
   _statusRow() {
     const s = this._summary;
-    const chips = [this._chip("ok", this._t("active", { n: this._num(s.active), total: this._num(s.total) }))];
+    const chips = [s.unheard ? this._chip("na", this._p("devices", s.total)) : this._chip("ok", this._t("active", { n: this._num(s.active), total: this._num(s.total) }))];
     if (s.silent) chips.push(this._chip("alert", this._p("silent", s.silent)));
     if (s.unavailable) chips.push(this._chip("alert", this._p("unavailable", s.unavailable)));
     if (s.lowBattery) chips.push(this._chip("warn", this._p("low_battery", s.lowBattery)));
@@ -509,8 +509,8 @@ export class LorawanCard extends HTMLElement {
     const chips = !s.total
       ? [this._chip("na", this._t("no_devices_short"))]
       : [
-          s.issues ? this._chip("warn", this._p("issues", s.issues)) : this._chip("ok", this._t("healthy")),
-          this._chip("ok", this._t("healthy_pct", { pct: this._pct((s.total - s.issues) / s.total) })),
+          s.issues ? this._chip("warn", this._p("issues", s.issues)) : s.unheard ? this._chip("na", this._p("devices", s.total)) : this._chip("ok", this._t("healthy")),
+          ...(s.unheard ? [] : [this._chip("ok", this._t("healthy_pct", { pct: this._pct((s.total - s.issues) / s.total) }))]),
         ];
     const net = this._net;
     const labels = { map: this._t("map_label", { devices: this._p("devices", s.total) }), server: this._t("server_node") };
@@ -531,7 +531,7 @@ export class LorawanCard extends HTMLElement {
       <button class="fold sec" data-action="attn" aria-expanded="${open}">${svgIcon(ICONS.chevron, `chevron${open ? "" : " closed"}`)}<span>${esc(
         this._t("needs_attention"),
       )} <span class="count">· ${this._num(issues.length)}</span></span></button>
-      ${open ? `<div class="list">${issues.length ? issues.map((i) => this._row(i)).join("") : `<div class="empty">${esc(this._t("nothing_attention"))}</div>`}</div>` : ""}`;
+      ${open ? `<div class="list">${issues.length ? issues.map((i) => this._row(i)).join("") : `<div class="empty">${esc(s.unheard ? "—" : this._t("nothing_attention"))}</div>`}</div>` : ""}`;
   }
 
   _extraStyle() {
@@ -591,7 +591,7 @@ export class LorawanCard extends HTMLElement {
           <div><h3 id="lw-dlg-title">${esc(i.name)}</h3>${sub ? `<div class="sub">${esc(sub)}</div>` : ""}</div>
           <button class="close" data-action="close" title="${esc(this._t("close"))}" aria-label="${esc(this._t("close"))}">${svgIcon(ICONS.close)}</button>
         </div>
-        <div class="mchips">${this._chip(i.level, this._issueText(i, true))}${this._tag(i.connection)}</div>
+        <div class="mchips">${i.node || i.status !== "ok" ? this._chip(i.level, this._issueText(i, true)) : ""}${this._tag(i.connection)}</div>
         ${readings.length ? `<div class="rds">${readings.join("")}</div>` : ""}
         ${this._receptions(i)}
         <dl class="facts">${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>

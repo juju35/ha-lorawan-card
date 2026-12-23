@@ -80,7 +80,7 @@ export class LorawanMiniCard extends LorawanCard {
     if (this._zoomed) return super._render();
     if (this._isEmpty()) return this._noDevices();
     const s = this._summary;
-    const chips = [this._miniChip(ICONS.antenna, this._t("active", { n: this._num(s.active), total: this._num(s.total) }))];
+    const chips = [this._miniChip(ICONS.antenna, s.unheard ? this._p("devices", s.total) : this._t("active", { n: this._num(s.active), total: this._num(s.total) }))];
     if (s.silent) chips.push(this._miniChip(ICONS.offline, this._p("silent", s.silent), "alert"));
     if (s.unavailable) chips.push(this._miniChip(ICONS.offline, this._p("unavailable", s.unavailable), "alert"));
     if (s.lowBattery) chips.push(this._miniChip(ICONS.battery, this._p("low_battery", s.lowBattery), "warn"));

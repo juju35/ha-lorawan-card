@@ -122,6 +122,7 @@ const time = (v) => {
 // - silent: no message for `silentHours`; its entities keep their last values, so only the time of its last message tells;
 // - waiting: listed, but not heard since Home Assistant connected to the network server;
 // - battery: heard, its battery low; unsupported: heard, but no integration reads it; ok.
+// Without the snapshot (`node` null), nothing tells when a device was heard: it is never silent, and « ok » is grey.
 // `level` is the colour: alert, warn, na (nothing to worry about, nothing to show) or ok.
 export const deviceInfo = (hass, { id, node, device, eui }, { threshold = 20, silentHours = 24, now = Date.now() } = {}) => {
   const ents = deviceEntities(hass, device?.id);
@@ -132,10 +133,9 @@ export const deviceInfo = (hass, { id, node, device, eui }, { threshold = 20, si
     .filter((r) => r?.gateway_id)
     .map((r) => ({ gateway: String(r.gateway_id), rssi: num(r.rssi), snr: num(r.snr) }))
     .sort((a, b) => (b.rssi ?? -999) - (a.rssi ?? -999));
-  // Without the integration's snapshot, the last change of its entities stands in for its last message: a message always
-  // brings some reading that moved, and no entity changes without one.
-  const changes = node || down ? [] : own.map((st) => time(st.last_updated)).filter((ms) => ms !== null);
-  const lastUplink = node ? time(node.last_uplink) : changes.length ? Math.max(...changes) : null;
+  // Known from the integration's snapshot only. The last change of its entities would lie both ways: a door that stays
+  // shut does not change, and a restart of Home Assistant changes everything.
+  const lastUplink = node ? time(node.last_uplink) : null;
   const external = node?.external_power_source === true;
   const battery = external ? null : (num(node?.battery_level) ?? num(ents.battery ? states[ents.battery]?.state : null));
   const silent = lastUplink !== null && silentHours > 0 && now - lastUplink >= silentHours * HOUR_MS;
@@ -154,7 +154,7 @@ export const deviceInfo = (hass, { id, node, device, eui }, { threshold = 20, si
     icon: iconOf(hass, ents.main),
     main: ents.main,
     status,
-    level: { unavailable: "alert", silent: "alert", battery: "warn", waiting: "na", unsupported: "na", ok: "ok" }[status],
+    level: { unavailable: "alert", silent: "alert", battery: "warn", waiting: "na", unsupported: "na", ok: node ? "ok" : "na" }[status],
     battery,
     external,
     supported,
@@ -174,7 +174,7 @@ export const summaryOf = (infos) => {
   const unavailable = n("unavailable");
   const lowBattery = n("battery");
   const waiting = n("waiting");
-  return { total: infos.length, active: infos.length - silent - unavailable - waiting, silent, unavailable, lowBattery, waiting, issues: silent + unavailable + lowBattery };
+  return { total: infos.length, active: infos.length - silent - unavailable - waiting, silent, unavailable, lowBattery, waiting, issues: silent + unavailable + lowBattery, unheard: infos.filter((i) => !i.node).length };
 };
 
 // The gateways, from the last message of each device: Home Assistant knows nothing else of them (no state of their own),
