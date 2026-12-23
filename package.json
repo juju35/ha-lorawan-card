@@ -1,0 +1,26 @@
+{
+  "name": "ha-lorawan-card",
+  "version": "1.0.0",
+  "description": "LoRaWAN network card for Home Assistant: every device with its last reading, its signal and its battery, the gateways and the network map, under an animated banner.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juju35/ha-lorawan-card.git"
+  },
+  "bugs": {
+    "url": "https://github.com/juju35/ha-lorawan-card/issues"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node --check dist/lorawan-card.js",
+    "test": "node --test test/*.test.mjs",
+    "screenshots": "npm run build && node scripts/screenshots/stills.mjs && node scripts/screenshots/animations.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "acorn": "^8.19.0",
+    "css-tree": "^3.2.1",
+    "playwright": "^1.65.0"
+  }
+}
