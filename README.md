@@ -12,6 +12,12 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-lorawan-card/main/images/icon.svg" alt="LoRaWAN Card" width="120"></p>
 
+<p align="center">
+  <a href="https://www.chirpstack.io"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-lorawan-card/main/images/chirpstack-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-lorawan-card/main/images/chirpstack.png" alt="ChirpStack" height="48"></picture></a>&nbsp;&nbsp;
+  <a href="https://www.thethingsnetwork.org"><img src="https://raw.githubusercontent.com/juju35/ha-lorawan-card/main/images/thethingsnetwork.png" alt="The Things Network" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.seeedstudio.com/sensecap"><img src="https://raw.githubusercontent.com/juju35/ha-lorawan-card/main/images/sensecap.png" alt="SenseCAP" height="48"></a>
+</p>
+
 Your **LoRaWAN network** at a glance in Home Assistant: every sensor with its last reading, its signal and its battery, the gateways that hear it, and above all the ones that **went quiet**, under an animated banner where the gateway listens to its devices.
 
 A LoRaWAN sensor that stops sending does not become « unavailable » in Home Assistant: its entities keep their last values, and a frozen reading looks like a good one. The cards watch the time of each device's last message instead, and say so in red.
@@ -20,36 +26,46 @@ They are built on top of Home Assistant's [LoRaWAN integration](https://www.home
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-lorawan-card&category=plugin)
 
+| Card | Type | What it shows |
+|---|---|---|
+| [LoRaWAN Card](#lorawan-card) | `custom:lorawan-card` | The whole network: gateways, devices, signals and issues, with a **Devices** and a **Map** tab. A click opens the detail of a device. |
+| [LoRaWAN Mini Card](#lorawan-mini-card) | `custom:lorawan-mini-card` | The status of the network under the banner, with a zoom to the full card. |
+
 | LoRaWAN Card | LoRaWAN Mini Card |
 |---|---|
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-lorawan-card/main/screenshots/card-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-lorawan-card/main/screenshots/card.png" alt="LoRaWAN card" width="400"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-lorawan-card/main/screenshots/mini-card-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-lorawan-card/main/screenshots/mini-card.png" alt="LoRaWAN mini card" width="380"></picture> |
 
 ## Features
 
-- Two cards: a full **LoRaWAN Card** and a compact **LoRaWAN Mini Card**, of type `custom:lorawan-card` and `custom:lorawan-mini-card`
-- An animated 90 px banner: a gateway linked to six devices (water, weather, thermometer, sprout, mailbox, tree), packets travelling along the links, on a green network ground strip; when a device is silent, a device and its link turn red and the device blinks
-- The antenna badge takes the colour of the network's status: green when healthy, amber for a low battery, red for a silent or unavailable device, grey without any device
-- **Devices** tab: status chips (**7 / 8 active**, **1 silent**, **1 low battery**) with the network servers on the right, one tile per **gateway** (devices heard, best signal, last message relayed) and one 56 px tile per device: its main reading, the signal of its last message and its network server
-- Healthy tiles stay neutral: only issues are coloured, a low battery in amber (« Battery 14% »), a silent device in red (« Silent · 2 d »)
-- **Map** tab: the network server in the centre, the gateways around it, and each device linked to **every gateway that received its last message**, green for a strong signal, blue for a medium one, dashed amber for a weak one, dashed red for a silent device; then a folding **Needs attention** list
-- Click a device for its detail, in a popup at the top of the card: its readings and battery, the signal and SNR at each gateway, its last message, when it joined, its downlink margin, its connection and DevEUI, and a button to the device page
-- Devices the network server knows but no integration reads are shown too, in grey (`show_unsupported: false` hides them)
-- An **Open the network** button (administrators) to Home Assistant's LoRaWAN page
-- Mini card: the same banner with the network's status, the active devices and the issues as chips, and a detail button that unfolds the full card; a click anywhere outside folds it back
-- Night banner with the dark theme of Home Assistant, or forced with `illustration_theme`; `illustration: false` for a classic header with a round icon
 - Visual editor for both cards; options left at their default are kept out of the YAML
 - Light and dark themes, `prefers-reduced-motion` honoured (everything stays still)
 - English, French, German, Spanish, Serbian (Cyrillic and Latin), Italian, Dutch, European Portuguese, Polish, Romanian, Danish, Swedish, Bulgarian, Russian, Ukrainian, Hungarian, Slovak, Czech, Slovenian, Latvian and Greek
 - No external dependency: the banner and the icons are drawn in SVG
+
+### LoRaWAN Card
+
+- **Devices** tab: status chips (**7 / 8 active**, **1 silent**, **1 low battery**) with the network servers on the right, one tile per **gateway** (devices heard, best signal, last message relayed) and one 56 px tile per device: its main reading, the signal of its last message and its network server
+- **Map** tab: the network server in the centre, the gateways around it, and each device linked to **every gateway that received its last message**, green for a strong signal, blue for a medium one, dashed amber for a weak one, dashed red for a silent device; then a folding **Needs attention** list
+- An animated 90 px banner: a gateway linked to six devices (water, weather, thermometer, sprout, mailbox, tree), packets travelling along the links, on a green network ground strip; when a device is silent, a device and its link turn red and the device blinks
+- The antenna badge takes the colour of the network's status: green when healthy, amber for a low battery, red for a silent or unavailable device, grey without any device
+- Healthy tiles stay neutral: only issues are coloured, a low battery in amber (« Battery 14% »), a silent device in red (« Silent · 2 d »)
+- Click a device for its detail, in a popup at the top of the card: its readings and battery, the signal and SNR at each gateway, its last message, when it joined, its downlink margin, its connection and DevEUI, and a button to the device page
+- Devices the network server knows but no integration reads are shown too, in grey (`show_unsupported: false` hides them)
+- An **Open the network** button (administrators) to Home Assistant's LoRaWAN page
+- Night banner with the dark theme of Home Assistant, or forced with `illustration_theme`; `illustration: false` for a classic header with a round icon
+
+### LoRaWAN Mini Card
+
+- The same banner with the network's status, the active devices and the issues as chips, and a detail button that unfolds the full card; a click anywhere outside folds it back
 
 ## Supported integrations
 
 | Integration | What the cards show |
 |---|---|
 | [LoRaWAN](https://www.home-assistant.io/integrations/lorawan/) | Every device of the network, the time of its last message and of its join, the gateways that received it with their signal, its battery and downlink margin (`lorawan/devices/subscribe` websocket command) |
-| [ChirpStack](https://www.home-assistant.io/integrations/chirpstack/) | Network server: its devices, tagged **ChirpStack** |
-| [The Things Network](https://www.home-assistant.io/integrations/thethingsnetwork_lorawan/) | Network server: its devices, tagged **TTN** |
-| [SenseCAP](https://www.home-assistant.io/integrations/sensecap_lorawan/) | The readings of its devices, from their entities. Any other integration built on Home Assistant's LoRaWAN integration works the same way |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-lorawan-card/main/images/chirpstack-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-lorawan-card/main/images/chirpstack.png" alt="" width="16"></picture> [ChirpStack](https://www.home-assistant.io/integrations/chirpstack/) | Network server: its devices, tagged **ChirpStack** |
+| <img src="https://raw.githubusercontent.com/juju35/ha-lorawan-card/main/images/thethingsnetwork.png" alt="" width="16"> [The Things Network](https://www.home-assistant.io/integrations/thethingsnetwork_lorawan/) | Network server: its devices, tagged **TTN** |
+| <img src="https://raw.githubusercontent.com/juju35/ha-lorawan-card/main/images/sensecap.png" alt="" width="16"> [SenseCAP](https://www.home-assistant.io/integrations/sensecap_lorawan/) | The readings of its devices, from their entities. Any other integration built on Home Assistant's LoRaWAN integration works the same way |
 
 ## Prerequisites
 
@@ -245,6 +261,10 @@ Each device stands next to the gateway that hears it best. A single gateway take
 
 The full card fits down to 8 columns of a sections view (about 208 px on a phone), the mini card down to 6 columns (about 156 px). Under 390 px the device tiles go one per row; under 300 px the banner keeps its sky and ground strip for its texts, without the scene.
 
+### Data and trademarks
+
+Network data from Home Assistant's [LoRaWAN integration](https://www.home-assistant.io/integrations/lorawan/). LoRaWAN is a trademark of the LoRa Alliance; ChirpStack, The Things Network and SenseCAP belong to their respective owners; this project is not affiliated with any of them. The devices and networks of the screenshots are fictional.
+
 ## Development
 
 ```bash
@@ -267,12 +287,12 @@ The source is split into ES modules under `src/` (entry `src/index.js`); `npm ru
 
 ## Translations
 
-The cards auto-detect the language from your Home Assistant settings. Currently supported:
+The cards follow the language of Home Assistant. Currently supported:
 
 | Language | Code |
 |---|---|
-| English | `en` |
 | Français | `fr` |
+| English | `en` |
 | Deutsch | `de` |
 | Español | `es` |
 | Српски (Serbian, Cyrillic) | `sr` |
@@ -295,14 +315,6 @@ The cards auto-detect the language from your Home Assistant settings. Currently 
 | Ελληνικά | `el` |
 
 Contributions for additional languages are welcome!
-
-## Contributing
-
-Issues and pull requests are welcome: bug reports with your card configuration and a browser console extract, ideas, and translation fixes. Before opening a pull request, run `npm test` and `npm run check`; the screenshots are rendered by the CI on the pull request.
-
-## Credits
-
-Network data from Home Assistant's [LoRaWAN integration](https://www.home-assistant.io/integrations/lorawan/). LoRaWAN is a trademark of the LoRa Alliance; ChirpStack, The Things Network and SenseCAP belong to their respective owners; this project is not affiliated with any of them. The devices and networks of the screenshots are fictional.
 
 ## License
 
