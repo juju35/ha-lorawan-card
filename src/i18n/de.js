@@ -64,6 +64,7 @@ export default {
   battery_threshold: "Batterie schwach unter (%)",
   show_title: "Titel anzeigen",
   show_subtitle: "Untertitel anzeigen",
+  animations: "Animationen",
   illustration: "Illustration",
   illustration_theme: "Illustrationsthema",
   theme_auto: "Automatisch (folgt dem Thema)",

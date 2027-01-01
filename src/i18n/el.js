@@ -64,6 +64,7 @@ export default {
   battery_threshold: "Χαμηλή μπαταρία κάτω από (%)",
   show_title: "Εμφάνιση τίτλου",
   show_subtitle: "Εμφάνιση υπότιτλου",
+  animations: "Κινούμενα σχέδια",
   illustration: "Εικονογράφηση",
   illustration_theme: "Θέμα εικονογράφησης",
   theme_auto: "Αυτόματο (ακολουθεί το θέμα)",

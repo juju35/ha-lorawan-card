@@ -69,6 +69,7 @@ export default {
   battery_threshold: "Slabá baterie pod (%)",
   show_title: "Zobrazit název",
   show_subtitle: "Zobrazit podnadpis",
+  animations: "Animace",
   illustration: "Ilustrace",
   illustration_theme: "Motiv ilustrace",
   theme_auto: "Automaticky (podle motivu)",
