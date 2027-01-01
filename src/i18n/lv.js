@@ -68,6 +68,7 @@ export default {
   battery_threshold: "Zems akumulators zem (%)",
   show_title: "Rādīt nosaukumu",
   show_subtitle: "Rādīt apakšnosaukumu",
+  animations: "Animācijas",
   illustration: "Ilustrācija",
   illustration_theme: "Ilustrācijas tēma",
   theme_auto: "Automātiski (seko tēmai)",

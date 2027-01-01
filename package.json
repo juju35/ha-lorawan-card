@@ -1,6 +1,6 @@
 {
   "name": "ha-lorawan-card",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "LoRaWAN network card for Home Assistant: every device with its last reading, its signal and its battery, the gateways and the network map, under an animated banner.",
   "repository": {
     "type": "git",

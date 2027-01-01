@@ -4,7 +4,7 @@
 import { lang, t } from "./helpers.js";
 
 // Options on by default (left out of the YAML while on).
-export const ON_BY_DEFAULT = ["show_title", "show_subtitle", "show_gateways", "show_open", "show_unsupported", "illustration", "zoom"];
+export const ON_BY_DEFAULT = ["show_title", "show_subtitle", "show_gateways", "show_open", "show_unsupported", "illustration", "animations", "zoom"];
 export const DEFAULTS = { default_tab: "devices", sort: "name", columns: 2, silent_after_hours: 24, battery_threshold: 20, illustration_theme: "auto" };
 export const LANGUAGES = [
   ["en", "English"], ["fr", "Français"], ["de", "Deutsch"], ["es", "Español"], ["sr", "Српски"], ["sr-Latn", "Srpski (latinica)"],
@@ -30,7 +30,7 @@ export class LorawanCardEditor extends HTMLElement {
 
   _schema() {
     const tr = (k) => t(this._hass, this._config, k);
-    const toggles = ["show_title", "show_subtitle", "show_gateways", "show_open", "show_unsupported", "illustration"];
+    const toggles = ["show_title", "show_subtitle", "show_gateways", "show_open", "show_unsupported", "illustration", "animations"];
     if (this.constructor.mini) toggles.push("zoom");
     return [
       { name: "title", selector: { text: {} } },

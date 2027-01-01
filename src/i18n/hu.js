@@ -64,6 +64,7 @@ export default {
   battery_threshold: "Alacsony akkumulátor ez alatt (%)",
   show_title: "Cím megjelenítése",
   show_subtitle: "Alcím megjelenítése",
+  animations: "Animációk",
   illustration: "Illusztráció",
   illustration_theme: "Illusztráció témája",
   theme_auto: "Automatikus (a témát követi)",
